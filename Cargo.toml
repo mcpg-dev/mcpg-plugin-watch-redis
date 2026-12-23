@@ -1,6 +1,6 @@
 [package]
 name = "mcpg-plugin-watch-redis"
-version = "0.1.12"
+version = "0.1.13"
 license = "Apache-2.0"
 edition = "2024"
 description = "Redis Streams watch_strategy plugin for MCPG (dev.mcpg.watch.redis) — each entry a consumer group reads as an MCP Event, acknowledged only once the gateway has stored it."
@@ -20,15 +20,15 @@ static-firstparty = []
 integration-tests = []
 
 [dependencies]
-mcpg-plugin-protocol = { git = "https://github.com/mcpg-dev/mcpg-plugin-protocol", tag = "v0.1.0-rc.24", version = "=0.1.0-rc.24" }
-mcpg-plugin-sdk = { git = "https://github.com/mcpg-dev/mcpg-plugin-sdk", tag = "v0.1.0-rc.31", version = "=0.1.0-rc.31", features = ["static-firstparty"] }
+mcpg-plugin-protocol = { git = "https://github.com/mcpg-dev/mcpg-plugin-protocol", tag = "v0.1.0-rc.26", version = "=0.1.0-rc.26" }
+mcpg-plugin-sdk = { git = "https://github.com/mcpg-dev/mcpg-plugin-sdk", tag = "v0.1.0-rc.33", version = "=0.1.0-rc.33", features = ["static-firstparty"] }
 # The version the cache and cluster Redis plugins use; rediss:// verifies
 # against public roots, so a host without system certificates still works.
 redis = { version = "0.27", features = ["tokio-comp", "tokio-rustls-comp", "tls-rustls-webpki-roots", "streams"] }
 # The crypto provider the plugin installs: a build that links both rustls
 # providers has none by default, and redis builds its TLS configuration
 # from the default.
-rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "std"] }
 base64 = "0.23"
 blake3 = "1"
 serde = { version = "1", features = ["derive"] }
